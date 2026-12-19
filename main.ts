@@ -20,6 +20,12 @@ for (const url of parsed.posts) {
     process.exit(1);
   }
 }
+// One post per make.fun pool post also means no address may repeat: a repeated
+// address would hand the same post in twice, so refuse it here.
+if (new Set(parsed.posts).size !== parsed.posts.length) {
+  console.error('POSTS.json lists the same post address twice');
+  process.exit(1);
+}
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'POSTS.json'), raw);
 console.log(`handed in ${parsed.posts.length} posts`);
